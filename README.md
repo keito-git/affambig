@@ -1,6 +1,6 @@
-# affambig
+# **AURA: ambiguity-aware evaluation metrics and uncertainty visualization for emotion / subjective labels.**
 
-**AURA: ambiguity-aware evaluation metrics and uncertainty visualization for emotion / subjective labels.**
+
 
 `affambig` is the reference implementation of the **AURA** framework
 (Ambiguity-aware Uncertainty-grounded Rating Assessment). Given two inputs
@@ -121,7 +121,7 @@ the paper, so the same evaluation can be applied to your own multi-annotator dat
 ## Citation
 
 If you use `affambig`, please cite the accompanying paper,
-*Evaluation Metrics and Visualization for Emotion Ambiguity*.
+*Evaluation Metrics and Visualization for Emotion Ambiguity*　(to appear).
 
 ## License
 
