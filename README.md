@@ -121,7 +121,7 @@ the paper, so the same evaluation can be applied to your own multi-annotator dat
 ## Citation
 
 If you use `affambig`, please cite the accompanying paper,
-*Evaluation Metrics and Visualization for Emotion Ambiguity*　(to appear).
+*Evaluation Metrics and Visualization for Emotion Ambiguity* (to appear).
 
 ## License
 
