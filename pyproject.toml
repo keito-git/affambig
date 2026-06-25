@@ -44,7 +44,7 @@ dev = [
 ]
 
 [project.urls]
-"Source" = "https://github.com/inoshita-lab/affambig"
+"Source" = "https://github.com/keito-git/affambig"
 
 [tool.setuptools.packages.find]
 where = ["."]
