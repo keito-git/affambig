@@ -126,3 +126,7 @@ If you use `affambig`, please cite the accompanying paper,
 ## License
 
 MIT License. Copyright (c) 2026 Keito Inoshita. See [`LICENSE`](LICENSE).
+
+## Reproducing the paper
+
+`reproduce/ins_revision/` contains the analysis scripts for the revised Information Sciences manuscript. See its README for the mapping from each table and figure to its script.
