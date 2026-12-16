@@ -36,7 +36,7 @@ class D:
         self.ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
                                          fc=fc, ec=ec, lw=lw, ls=ls, zorder=z))
 
-    def stack(self, x, y, w, h, fc, labels, dx=2.5, dy=-2.5, r=1.2):
+    def stack(self, x, y, w, h, fc, labels, dx=2.5, dy=-2.5, r=1.2, front_dy=0.0):
         """Front module plus offset copies behind it; labels[k] sits in the visible strip of layer k."""
         n = len(labels) - 1
         for k in range(n, 0, -1):
@@ -44,7 +44,7 @@ class D:
         self.rrect(x, y, w, h, fc=fc, ec=INK, lw=0.9, r=r, z=2)
         for k, lab in enumerate(labels):
             if k == 0:   # front layer: inside its lower-right corner
-                self.ax.text(x + w - 1.2, y + h - 0.9, lab, ha="right", va="top", fontsize=6.4, zorder=6)
+                self.ax.text(x + w - 1.2, y + h - 0.9 + front_dy, lab, ha="right", va="top", fontsize=6.4, zorder=6)
             else:        # back layers: centred in the strip that shows below the layer in front
                 self.ax.text(x + w + k * dx - 1.4, y + k * dy + dx / 2 - 0.05, lab, ha="right", va="center",
                              fontsize=6.0, zorder=6)
@@ -166,7 +166,7 @@ def main():
     # ------------------------------------------------------------------ (c) instance level
     cx, cy, cw, ch = 33.0, 6.0, 66.0, 24.8
     d.t(cx + cw / 2, 33.4, "(c) Instance-Level Ambiguity Estimation", **bold)
-    d.stack(cx, cy, cw, ch, fc=T_INS, labels=[r"$n = 3$", r"$n = 5$", r"$n = 100$"])
+    d.stack(cx, cy, cw, ch, fc=T_INS, labels=[r"$n = 3$", r"$n = 5$", r"$n = 100$"], front_dy=0.45)
     # split of the labels of one instance
     d.t(39.5, 28.4, "split labels", fontsize=8)
     d.grid(35.6, 25.7, 5, 1, [EMO[0], EMO[0], EMO[1], EMO[0], EMO[2]])
@@ -218,7 +218,8 @@ def main():
         d.rrect(111.6, y - 3.9, 26.4, 7.8, fc=fc, ec=INK, lw=0.9, r=0.8, z=3)
         d.t(124.8, y + 1.4, s1, fontsize=8.8)
         d.t(124.8, y - 2.0, s2, fontsize=7.4, style="italic")
-    d.t(124.8, 37.2, r"$\vdots$  all model pairs", fontsize=8)
+    d.t(117.6, 37.6, r"$\vdots$", fontsize=13)
+    d.t(119.6, 37.2, "all model pairs", fontsize=8, ha="left")
 
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "fig_methodology_aura_v4.pdf", bbox_inches="tight", pad_inches=0.02)
